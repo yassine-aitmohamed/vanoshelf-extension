@@ -36,7 +36,7 @@ Les projets visibles sur ces captures sont des exemples inventés.
 
 VanoShelf fonctionne dans **Google Chrome, Microsoft Edge, Brave, Arc, Vivaldi et Opera**, sur **macOS, Windows et Linux**.
 
-1. **Téléchargez** le dernier `VanoShelf-x.y.z.zip` dans les [Releases](https://github.com/yassine-aitmohamed/vanoshelf-extension/releases/latest) (ou bouton vert **Code** → **Download ZIP**), puis décompressez-le.
+1. **Téléchargez** ce dépôt : bouton vert **Code** → **Download ZIP**, puis décompressez-le.
    - macOS : double-cliquez sur le zip dans le Finder.
    - Windows : clic droit sur le zip → **Extraire tout…**
 2. **Ouvrez la page des extensions** de votre navigateur :
