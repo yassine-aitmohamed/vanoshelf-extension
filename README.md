@@ -17,7 +17,7 @@ Overleaf shows every project in one long list. Papers, thesis chapters, lecture 
 - **By field view.** Group the list into collapsible sections, one per field.
 - **Hide projects.** The eye button removes a project from the list. Hidden projects can be shown again, hatched, or brought back from the toolbar popup.
 - **Discreet mode.** Press `Alt+Shift+D`: hidden projects disappear completely and every title is blurred until your cursor is on it. Useful in a shared office, a meeting or on a projector.
-- **Day and night modes.** The whole projects page turns dark, with colours chosen for long sessions. The sun/moon button in the panel header switches between night and day.
+- **Day, Sepia and Night themes.** The whole projects page follows the theme, with colours chosen to rest the eyes during long sessions. Switch in one click from the panel header or the Display section. An optional warm filter softens blue light further, and changes fade in smoothly.
 - **Backup.** Export your fields and hidden projects to a file, and import them on another computer.
 - **Private.** Everything stays in your browser. VanoShelf sends nothing to Overleaf or anywhere else, and never changes your projects. No account, no tracking, no server.
 - **Free and open source** (MIT).
@@ -26,8 +26,9 @@ Overleaf shows every project in one long list. Papers, thesis chapters, lecture 
 
 | | |
 |---|---|
-| <img src="docs/by-field.jpg" alt="By field view"> **By field**: one collapsible section per field. | <img src="docs/discreet.jpg" alt="Discreet mode"> **Discreet mode**: titles stay blurred until the cursor is on them. |
-| <img src="docs/field-picker.jpg" alt="Choosing a field"> **Choosing a field**: click a project's chip. | <img src="docs/popup.jpg" alt="Toolbar popup" width="260"> **Popup**: rename fields, show hidden projects, backup. |
+| <img src="docs/sepia.jpg" alt="Sepia theme"> **Sepia theme**: warm paper colours for long sessions. | <img src="docs/by-field.jpg" alt="By field view"> **By field**: one collapsible section per field. |
+| <img src="docs/discreet.jpg" alt="Discreet mode"> **Discreet mode**: titles stay blurred until the cursor is on them. | <img src="docs/field-picker.jpg" alt="Choosing a field"> **Choosing a field**: click a project's chip. |
+| <img src="docs/popup.jpg" alt="Toolbar popup" width="260"> **Popup**: rename fields, show hidden projects, backup. | |
 
 The projects in these screenshots are invented examples.
 
@@ -35,7 +36,7 @@ The projects in these screenshots are invented examples.
 
 VanoShelf works in **Google Chrome, Microsoft Edge, Brave, Arc, Vivaldi and Opera**, on **macOS, Windows and Linux**.
 
-1. **Download** this repository: green **Code** button → **Download ZIP**, then unzip it.
+1. **Download** the latest `VanoShelf-x.y.z.zip` from [Releases](https://github.com/yassine-aitmohamed/vanoshelf-extension/releases/latest) (or green **Code** button → **Download ZIP**), then unzip it.
    - macOS: double-click the zip in Finder.
    - Windows: right-click the zip → **Extract All…**
 2. **Open the extensions page** of your browser:

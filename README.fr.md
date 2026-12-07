@@ -17,7 +17,7 @@ Overleaf affiche tous les projets dans une seule longue liste. Articles, chapitr
 - **Vue par domaine.** La liste se regroupe en sections repliables, une par domaine.
 - **Masquer des projets.** Le bouton œil retire un projet de la liste. Les projets masqués peuvent être réaffichés en hachuré, ou restaurés depuis la fenêtre de l'icône.
 - **Mode discret.** Appuyez sur `Alt+Shift+D` : les projets masqués disparaissent complètement et tous les titres sont floutés tant que la souris n'est pas dessus. Pratique dans un bureau partagé, en réunion ou au projecteur.
-- **Modes jour et nuit.** Toute la page des projets passe en sombre. Le bouton soleil/lune en haut du panneau bascule entre nuit et jour.
+- **Thèmes Jour, Sépia et Nuit.** Toute la page des projets suit le thème, avec des couleurs choisies pour reposer les yeux pendant les longues sessions. On change de thème en un clic depuis l'en-tête du panneau ou la section Affichage. Un filtre chaud facultatif adoucit encore la lumière bleue, et les changements se font en fondu.
 - **Sauvegarde.** Exportez vos domaines et projets masqués dans un fichier, et importez-les sur un autre ordinateur.
 - **Privé.** Tout reste dans votre navigateur. VanoShelf n'envoie rien à Overleaf ni ailleurs, et ne modifie jamais vos projets. Pas de compte, pas de suivi, pas de serveur.
 - **Libre et gratuit** (MIT).
@@ -26,8 +26,9 @@ Overleaf affiche tous les projets dans une seule longue liste. Articles, chapitr
 
 | | |
 |---|---|
-| <img src="docs/by-field.jpg" alt="Vue par domaine"> **Par domaine** : une section repliable par domaine. | <img src="docs/discreet.jpg" alt="Mode discret"> **Mode discret** : les titres restent flous sauf sous la souris. |
-| <img src="docs/field-picker.jpg" alt="Choisir un domaine"> **Choisir un domaine** : cliquez sur la pastille du projet. | <img src="docs/popup.jpg" alt="Fenêtre de l'icône" width="260"> **Fenêtre de l'icône** : renommer les domaines, réafficher, sauvegarder. |
+| <img src="docs/sepia.jpg" alt="Thème sépia"> **Thème sépia** : des couleurs de papier chaud pour les longues sessions. | <img src="docs/by-field.jpg" alt="Vue par domaine"> **Par domaine** : une section repliable par domaine. |
+| <img src="docs/discreet.jpg" alt="Mode discret"> **Mode discret** : les titres restent flous sauf sous la souris. | <img src="docs/field-picker.jpg" alt="Choisir un domaine"> **Choisir un domaine** : cliquez sur la pastille du projet. |
+| <img src="docs/popup.jpg" alt="Fenêtre de l'icône" width="260"> **Fenêtre de l'icône** : renommer les domaines, réafficher, sauvegarder. | |
 
 Les projets visibles sur ces captures sont des exemples inventés.
 
@@ -35,7 +36,7 @@ Les projets visibles sur ces captures sont des exemples inventés.
 
 VanoShelf fonctionne dans **Google Chrome, Microsoft Edge, Brave, Arc, Vivaldi et Opera**, sur **macOS, Windows et Linux**.
 
-1. **Téléchargez** ce dépôt : bouton vert **Code** → **Download ZIP**, puis décompressez-le.
+1. **Téléchargez** le dernier `VanoShelf-x.y.z.zip` dans les [Releases](https://github.com/yassine-aitmohamed/vanoshelf-extension/releases/latest) (ou bouton vert **Code** → **Download ZIP**), puis décompressez-le.
    - macOS : double-cliquez sur le zip dans le Finder.
    - Windows : clic droit sur le zip → **Extraire tout…**
 2. **Ouvrez la page des extensions** de votre navigateur :

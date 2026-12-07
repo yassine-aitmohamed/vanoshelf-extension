@@ -15,7 +15,22 @@
   <section>
     <label class="switch"><span>Discreet mode <kbd id="shortcut">Alt+Shift+D</kbd></span><input type="checkbox" id="discreet"><span class="track"></span></label>
     <label class="switch nod"><span>Show hidden projects</span><input type="checkbox" id="showHidden"><span class="track"></span></label>
-    <label class="switch"><span>Dark theme</span><input type="checkbox" id="dark"><span class="track"></span></label>
+  </section>
+
+  <section>
+    <h2>Display</h2>
+    <div class="themes" role="radiogroup" aria-label="Theme">
+      <button type="button" role="radio" data-theme="day" aria-checked="false">Day</button>
+      <button type="button" role="radio" data-theme="sepia" aria-checked="false">Sepia</button>
+      <button type="button" role="radio" data-theme="night" aria-checked="false">Night</button>
+    </div>
+    <label class="switch"><span>Warm filter</span><input type="checkbox" id="warm"><span class="track"></span></label>
+    <div class="level" id="levelBox">
+      <span>Strength</span>
+      <input type="range" id="warmLevel" min="1" max="3" step="1" aria-label="Warm filter strength">
+      <output id="warmOut"></output>
+    </div>
+    <p class="hint">Sepia and Night use warm, low-glare colours for long sessions. The warm filter reduces blue light on the projects page.</p>
   </section>
 
   <section class="nod" id="hiddenBox">

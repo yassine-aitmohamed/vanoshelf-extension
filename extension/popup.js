@@ -1,5 +1,6 @@
 let S = vsLoad();
 const $ = (id) => document.getElementById(id);
+const LEVELS = { 1: 'Low', 2: 'Medium', 3: 'Strong' };
 
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -9,9 +10,14 @@ function save() {
 
 function render() {
   document.body.classList.toggle('discreet', !!S.discreet);
-  document.body.classList.toggle('dark', !!S.dark);
+  VS_THEMES.forEach((t) => document.body.classList.toggle(t, S.theme === t));
+  document.querySelector('.themes').style.setProperty('--ti', String(VS_THEMES.indexOf(S.theme)));
+  document.querySelectorAll('[data-theme]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.theme === S.theme)));
   $('discreet').checked = !!S.discreet;
-  $('dark').checked = !!S.dark;
+  $('warm').checked = !!S.warm;
+  $('warmLevel').value = String(S.warmLevel);
+  $('warmOut').textContent = LEVELS[S.warmLevel];
+  $('levelBox').classList.toggle('off', !S.warm);
   $('showHidden').checked = !!S.showHidden;
 
   const hidden = S.hidden;
@@ -24,7 +30,7 @@ function render() {
   Object.values(S.assign).forEach((c) => { counts[c] = (counts[c] || 0) + 1; });
   $('cats').innerHTML = S.cats.map((c) => `
     <li>
-      <button type="button" class="dot" data-color="${esc(c.id)}" style="background:${esc(vsColor(c.color, S.dark))}" title="Change colour" aria-label="Change colour of ${esc(c.name)}"></button>
+      <button type="button" class="dot" data-color="${esc(c.id)}" style="background:${esc(vsColor(c.color, S.theme))}" title="Change colour" aria-label="Change colour of ${esc(c.name)}"></button>
       <input class="name" data-name="${esc(c.id)}" value="${esc(c.name)}" maxlength="28" aria-label="Field name">
       <span class="count">${counts[c.id] || 0}</span>
       <button type="button" class="del" data-del="${esc(c.id)}">Delete</button>
@@ -34,6 +40,7 @@ function render() {
 chrome.storage.local.get(VS_KEY, (r) => {
   S = vsLoad(r[VS_KEY]);
   render();
+  requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('ready')));
 });
 
 chrome.storage.onChanged.addListener((changes, area) => {
@@ -51,7 +58,16 @@ chrome.commands.getAll((cmds) => {
 });
 
 $('discreet').addEventListener('change', (e) => { S.discreet = e.target.checked; save(); render(); });
-$('dark').addEventListener('change', (e) => { S.dark = e.target.checked; save(); render(); });
+$('warm').addEventListener('change', (e) => { S.warm = e.target.checked; save(); render(); });
+$('warmLevel').addEventListener('input', (e) => { S.warmLevel = Number(e.target.value); S.warm = true; save(); render(); });
+document.querySelector('.themes').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-theme]');
+  if (!b || b.dataset.theme === S.theme) return;
+  S.theme = b.dataset.theme;
+  S.dark = S.theme === 'night';
+  save();
+  render();
+});
 $('showHidden').addEventListener('change', (e) => { S.showHidden = e.target.checked; save(); });
 $('unhideAll').addEventListener('click', () => { S.hidden = []; save(); render(); });
 $('open').addEventListener('click', () => chrome.tabs.create({ url: 'https://www.overleaf.com/project' }));

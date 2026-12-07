@@ -1,40 +1,98 @@
-/* page in dark mode */
-html.vs-dark {
-  background-color: #121614 !important;
-  color-scheme: dark;
+/* page themes: sepia and night recolour Overleaf's projects page */
+html.vs-sepia {
+  background-color: #f1e7d4 !important;
+  color-scheme: light;
+  scrollbar-color: #cbb994 #f1e7d4;
+  --vsdk-line: #ddcfb4;
+  --vsdk-hover: rgba(110, 80, 40, 0.07);
+  --vsdk-sel: rgba(139, 90, 30, 0.13);
+  --vsdk-ph: #8a7b66;
+  --vsdk-hatch: rgba(130, 105, 70, 0.13);
 }
-html.vs-dark [data-vsdk-bg] {
+html.vs-night {
+  background-color: #1c1b19 !important;
+  color-scheme: dark;
+  scrollbar-color: #4a4640 #1c1b19;
+  --vsdk-line: #3b3834;
+  --vsdk-hover: rgba(226, 219, 207, 0.05);
+  --vsdk-sel: rgba(217, 166, 96, 0.13);
+  --vsdk-ph: #979084;
+  --vsdk-hatch: rgba(140, 133, 122, 0.12);
+}
+html.vs-sepia ::selection {
+  background: rgba(139, 90, 30, 0.22);
+}
+html.vs-night ::selection {
+  background: rgba(217, 166, 96, 0.3);
+}
+html.vs-themed [data-vsdk-bg] {
   background-color: var(--vsdk-bg) !important;
 }
-html.vs-dark [data-vsdk-fg] {
+html.vs-themed [data-vsdk-fg] {
   color: var(--vsdk-fg) !important;
 }
-html.vs-dark [data-vsdk-bd] {
-  border-color: #2b322e !important;
+html.vs-themed [data-vsdk-bd] {
+  border-color: var(--vsdk-line) !important;
 }
-html.vs-dark [data-vsdk-c] {
+html.vs-themed [data-vsdk-c] {
   background-color: transparent !important;
 }
-html.vs-dark [data-vsdk-t]:hover {
-  background-color: rgba(228, 233, 230, 0.05) !important;
+html.vs-themed [data-vsdk-t]:hover {
+  background-color: var(--vsdk-hover) !important;
 }
-html.vs-dark .vs-row > * {
+html.vs-themed .vs-row > * {
   box-shadow: none !important;
   background-color: transparent !important;
 }
-html.vs-dark .vs-row:hover > * {
-  background-color: rgba(228, 233, 230, 0.05) !important;
+html.vs-themed .vs-row:hover > * {
+  background-color: var(--vsdk-hover) !important;
 }
-html.vs-dark .vs-row:has(input[type="checkbox"]:checked) > * {
-  background-color: rgba(141, 184, 227, 0.12) !important;
+html.vs-themed .vs-row:has(input[type="checkbox"]:checked) > * {
+  background-color: var(--vsdk-sel) !important;
 }
-html.vs-dark .vs-row > td,
-html.vs-dark .vs-row > th {
-  border-color: #2b322e !important;
+html.vs-themed .vs-row > td,
+html.vs-themed .vs-row > th {
+  border-color: var(--vsdk-line) !important;
 }
-html.vs-dark input::placeholder,
-html.vs-dark textarea::placeholder {
-  color: #76807a !important;
+html.vs-themed input::placeholder,
+html.vs-themed textarea::placeholder {
+  color: var(--vsdk-ph) !important;
+}
+.vs-row > * {
+  transition: background-color 0.18s ease;
+}
+
+/* warm filter: a multiply layer that removes part of the blue light */
+.vs-warm {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2147483646;
+  background: rgb(255, 147, 41);
+  mix-blend-mode: multiply;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.vs-warm.vs-warm-on {
+  opacity: var(--vs-warm-a, 0.12);
+}
+
+/* theme change without view transitions */
+html.vs-fade,
+html.vs-fade *:not(.vs-warm) {
+  transition: background-color 0.45s ease, color 0.45s ease, border-color 0.45s ease, fill 0.45s ease !important;
+}
+
+/* view transitions */
+html.vs-vt::view-transition-old(root),
+html.vs-vt::view-transition-new(root) {
+  animation-duration: 0.22s;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+html.vs-vt-theme::view-transition-old(root),
+html.vs-vt-theme::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 /* rows */
@@ -44,19 +102,23 @@ html.vs-dark textarea::placeholder {
 }
 .vs-row.vs-is-hidden,
 .vs-gitem.vs-is-hidden {
-  background: repeating-linear-gradient(-45deg, transparent 0 8px, rgba(120, 130, 125, 0.12) 8px 16px) !important;
+  background: repeating-linear-gradient(-45deg, transparent 0 8px, var(--vsdk-hatch, rgba(120, 130, 125, 0.12)) 8px 16px) !important;
 }
 .vs-row.vs-is-hidden .vs-title,
 .vs-gitem.vs-is-hidden .vs-title {
   color: #8b958f !important;
   text-decoration: line-through !important;
 }
-html.vs-dark .vs-row.vs-is-hidden .vs-title,
-html.vs-dark .vs-gitem.vs-is-hidden .vs-title {
-  color: #76807a !important;
+html.vs-sepia .vs-row.vs-is-hidden .vs-title,
+html.vs-sepia .vs-gitem.vs-is-hidden .vs-title {
+  color: #8a7b66 !important;
+}
+html.vs-night .vs-row.vs-is-hidden .vs-title,
+html.vs-night .vs-gitem.vs-is-hidden .vs-title {
+  color: #979084 !important;
 }
 .vs-title {
-  transition: filter 0.2s ease;
+  transition: filter 0.25s ease, color 0.18s ease;
 }
 .vs-discreet .vs-title {
   filter: blur(5px);
@@ -76,26 +138,46 @@ html.vs-dark .vs-gitem.vs-is-hidden .vs-title {
   --vs-ink-line: #9fb6cf;
   --vs-fg: #1d2420;
   --vs-muted: #5d6862;
-  --vs-soft: #8b958f;
+  --vs-soft: #7b857f;
   --vs-line: #e1e4e2;
   --vs-page: #ffffff;
   --vs-tag-bg: #eef0ef;
   --vs-track: #cfd5d2;
+  --vs-knob: #ffffff;
+  --vs-danger: #b8434f;
+  --vs-ease: cubic-bezier(0.4, 0, 0.2, 1);
   --vs-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
   font-family: "Source Sans 3", "Source Sans Pro", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", sans-serif;
   color-scheme: light;
 }
-html.vs-dark .vs-ui {
-  --vs-ink: #8db8e3;
-  --vs-ink-soft: #1c2a38;
-  --vs-ink-line: #40597a;
-  --vs-fg: #e4e9e6;
-  --vs-muted: #a3ada7;
-  --vs-soft: #76807a;
-  --vs-line: #2b322e;
-  --vs-page: #1a1f1c;
-  --vs-tag-bg: #242a26;
-  --vs-track: #2b322e;
+html.vs-sepia .vs-ui {
+  --vs-ink: #7f5219;
+  --vs-ink-soft: #ebdfc5;
+  --vs-ink-line: #c9ae85;
+  --vs-fg: #3a3024;
+  --vs-muted: #5e5141;
+  --vs-soft: #6f604c;
+  --vs-line: #ddcfb4;
+  --vs-page: #f7f0e2;
+  --vs-tag-bg: #e8dcc4;
+  --vs-track: #d3c3a4;
+  --vs-knob: #fbf6ec;
+  --vs-danger: #a8433c;
+  color-scheme: light;
+}
+html.vs-night .vs-ui {
+  --vs-ink: #d9a660;
+  --vs-ink-soft: #2b261f;
+  --vs-ink-line: #5a4930;
+  --vs-fg: #e2dbcf;
+  --vs-muted: #b3ab9e;
+  --vs-soft: #979084;
+  --vs-line: #3b3834;
+  --vs-page: #232120;
+  --vs-tag-bg: #2e2b28;
+  --vs-track: #45413c;
+  --vs-knob: #e2dbcf;
+  --vs-danger: #e08a7e;
   color-scheme: dark;
 }
 .vs-ui,
@@ -111,6 +193,10 @@ html.vs-dark .vs-ui {
   font-family: inherit;
   text-transform: none;
   letter-spacing: normal;
+  transition: background-color 0.18s var(--vs-ease), color 0.18s var(--vs-ease), border-color 0.18s var(--vs-ease), box-shadow 0.18s var(--vs-ease), transform 0.12s var(--vs-ease);
+}
+.vs-ui button:active {
+  transform: scale(0.97);
 }
 .vs-ui button:focus-visible,
 .vs-ui a:focus-visible {
@@ -300,12 +386,85 @@ html body .vs-gitem.vs-is-hidden a.vs-title.vs-title {
 }
 .vs-body {
   display: grid;
+  grid-template-rows: 1fr;
+  margin-top: 10px;
+  opacity: 1;
+  transition: grid-template-rows 0.3s var(--vs-ease), margin-top 0.3s var(--vs-ease), opacity 0.22s ease, visibility 0s;
+}
+.vs-inner {
+  display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 10px;
-  margin-top: 10px;
+  min-height: 0;
+  overflow: clip;
+  overflow-clip-margin: 4px;
 }
 .vs-collapsed .vs-body {
-  display: none;
+  grid-template-rows: 0fr;
+  margin-top: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: grid-template-rows 0.3s var(--vs-ease), margin-top 0.3s var(--vs-ease), opacity 0.18s ease, visibility 0s 0.3s;
+}
+.vs-fold svg {
+  width: 15px;
+  height: 15px;
+  transition: transform 0.3s var(--vs-ease);
+}
+.vs-collapsed .vs-fold svg {
+  transform: rotate(180deg);
+}
+.vs-themes {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 3px;
+  margin: 0 4px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--vs-ink) 9%, transparent);
+}
+.vs-themes::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc((100% - 6px) / 3);
+  border-radius: 6px;
+  background: var(--vs-page);
+  box-shadow: 0 0 0 1px var(--vs-ink-line), 0 1px 3px rgba(0, 0, 0, 0.12);
+  transform: translateX(calc(var(--vs-ti, 0) * 100%));
+  transition: transform 0.32s var(--vs-ease), background-color 0.3s ease;
+}
+.vs-themes button {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--vs-muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 5px 4px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.vs-themes button svg {
+  width: 14px;
+  height: 14px;
+}
+.vs-themes button:hover {
+  color: var(--vs-fg);
+}
+.vs-themes button[aria-checked="true"] {
+  color: var(--vs-ink);
+}
+.vs-themes button:active {
+  transform: none;
 }
 .vs-lbl {
   font-size: 11px;
@@ -392,14 +551,14 @@ html body .vs-gitem.vs-is-hidden a.vs-title.vs-title {
   cursor: pointer;
 }
 .vs-del:hover {
-  color: #c9505c;
-  background: color-mix(in srgb, #c9505c 14%, transparent);
+  color: var(--vs-danger);
+  background: color-mix(in srgb, var(--vs-danger) 14%, transparent);
 }
 .vs-del.vs-confirm {
   font-size: 12px;
   font-weight: 600;
-  color: #fff;
-  background: #c9505c;
+  color: var(--vs-page);
+  background: var(--vs-danger);
 }
 .vs-empty-cats {
   font-size: 13px;
@@ -507,7 +666,7 @@ html body .vs-gitem.vs-is-hidden a.vs-title.vs-title {
   background: var(--vs-track);
   position: relative;
   flex: none;
-  transition: background 0.15s;
+  transition: background-color 0.22s var(--vs-ease);
 }
 .vs-track::after {
   content: "";
@@ -518,11 +677,11 @@ html body .vs-gitem.vs-is-hidden a.vs-title.vs-title {
   height: 15px;
   border-radius: 50%;
   background: var(--vs-page);
-  transition: transform 0.15s;
+  transition: transform 0.26s cubic-bezier(0.3, 1.3, 0.5, 1), background-color 0.22s ease;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
 }
-html.vs-dark .vs-track::after {
-  background: #e4e9e6;
+.vs-track::after {
+  background: var(--vs-knob);
 }
 .vs-switch[aria-checked="true"] .vs-track {
   background: var(--vs-ink);
@@ -678,7 +837,7 @@ html.vs-dark .vs-track::after {
 }
 .vs-car {
   margin-left: auto;
-  transition: transform 0.15s;
+  transition: transform 0.25s var(--vs-ease);
 }
 .vs-ghead.vs-closed .vs-car {
   transform: rotate(-90deg);
@@ -708,6 +867,35 @@ html.vs-dark .vs-track::after {
   font-size: 13.5px;
 }
 
+.vs-pop {
+  transform-origin: top left;
+  animation: vs-pop-in 0.17s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes vs-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+.vs-gitem.vs-enter {
+  animation: vs-rise 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--vs-i, 0) * 18ms);
+}
+@keyframes vs-rise {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+}
+.vs-panel,
+.vs-groups,
+.vs-pop,
+.vs-tag,
+.vs-banner,
+.vs-seg {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
 @media (max-width: 760px) {
   .vs-ghead-row {
     display: none;
@@ -732,9 +920,14 @@ html.vs-dark .vs-track::after {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .vs-ui,
   .vs-ui *,
-  .vs-title {
+  .vs-ui *::before,
+  .vs-ui *::after,
+  .vs-title,
+  .vs-row > * {
     transition: none !important;
+    animation: none !important;
   }
 }
 
